@@ -6,7 +6,9 @@ service at **Sally Mugabe Central Hospital (SMCH)**, Harare, Zimbabwe, using
 routinely collected **Neotree** and maternal delivery-log data.
 
 This repository is provided **for transparency and reproducibility** — it shows
-exactly how every result, table and figure in the manuscript was produced. It
+exactly how every result, table and figure in the preprint was produced
+(Poffley R, Soper R, de Lorenzo D, et al. medRxiv, posted 9 November 2026,
+doi: 10.64898/2026.11.06.26367405). It
 contains **code only**. No patient data are included (see
 [Data availability](#data-availability)).
 
@@ -24,14 +26,15 @@ period (1 November 2024 – 31 October 2025). The scripts cover:
 - **Neonatal mortality** for a subset of infants admitted to the neonatal
   unit — logistic-regression odds ratios by intervention group (unadjusted,
   adjusted for birth weight, adjusted for birth weight and sex), with a
-  1500–2499g sensitivity analysis and a reference-group sensitivity check.
+  1500–2499g sensitivity analysis, and crude mortality with 95% confidence
+  intervals.
 
-Eligibility for both the uptake analysis and the mortality analysis is a
-1-minute Apgar score above 6 (resuscitation type was not used, as it was too
-incompletely recorded). Full method detail is in the manuscript's Statistical
-Analysis Methods appendix.
+Eligibility for the uptake analysis (delivery log) is "Did baby require
+immediate resuscitation? = No". Eligibility for the mortality analysis
+(neonatal-unit admissions) is a 1-minute Apgar score above 6. Full method
+detail is in the preprint's supplementary materials.
 
-A line-by-line mapping of each manuscript table and figure to the script and
+A line-by-line mapping of each preprint table, figure and reported number to the script and
 output file that produced it is in
 **[FIGURE_TABLE_SOURCES.md](FIGURE_TABLE_SOURCES.md)**.
 
@@ -44,10 +47,10 @@ golden-hour/
 ├── README.md                  # this file
 ├── LICENSE                    # MIT licence (code)
 ├── CITATION.cff               # how to cite this repository
-├── FIGURE_TABLE_SOURCES.md    # provenance map: manuscript element -> script -> output
+├── FIGURE_TABLE_SOURCES.md    # provenance map: preprint item -> script -> output
 ├── run_all.R                  # runs every script end-to-end
 ├── .gitignore                 # excludes data, outputs, R session files
-├── scripts/                   # all 11 R analysis scripts
+├── scripts/                   # all 13 R analysis scripts
 │   ├── 01_descriptive_overview.R
 │   ├── 03_temperature_trends.R
 │   ├── 08_maternal_script_uptake.R
@@ -58,7 +61,9 @@ golden-hour/
 │   ├── 23_table1_maternal_uptake_12mo.R
 │   ├── 24_csection_monthly_uptake.R
 │   ├── 25_documentation_all_babies.R
-│   └── 27_lbw_monthly_uptake.R
+│   ├── 27_lbw_monthly_uptake.R
+│   ├── 28_eligibility_and_monthly_uptake.R
+│   └── 29_crude_mortality_ci.R
 ├── input/                     # you provide the 2 confidential data files here
 │   └── README.md              # exact filenames expected
 └── output/                    # created automatically when run_all.R runs
@@ -100,7 +105,7 @@ and the relevant ethics/governance approvals**.
 
    `run_all.R` installs any missing R packages automatically, checks `input/`
    has everything it needs (and stops with a clear message listing exactly
-   what's missing if not), runs all 11 scripts in dependency order, and
+   what's missing if not), runs all 13 scripts in dependency order, and
    writes every output under `output/`. It continues past a script that
    errors rather than aborting the whole run, and prints a succeeded/failed
    summary at the end.
@@ -116,10 +121,10 @@ its numeric outputs so a full record of every run is captured.
 
 ## Notes on methods
 
-- **Eligibility** for both the uptake and mortality analyses is a 1-minute
-  Apgar score above 6. Resuscitation type was assessed as a possible
-  additional exclusion but not used, as it was incompletely recorded
-  (present for 16.0% of the cohort).
+- **Eligibility** for the uptake analysis is `resus == "N"` in the delivery
+  log. For the mortality analysis it is a 1-minute Apgar score above 6;
+  resuscitation type was assessed as an additional exclusion but not used,
+  as it was incompletely recorded (present for 16.0% of the cohort).
 - All scripts read a single Neotree master extract,
   `ZIM_db_master_joined_to_20260525.csv` — see `input/README.md`.
 - The **mortality odds ratios are observational** and the study was not

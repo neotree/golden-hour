@@ -1,12 +1,12 @@
 # =============================================================================
 # Golden Hour Analysis -- SMCH Zimbabwe
-# run_all.R -- reproduce every table and figure in the manuscript
+# run_all.R -- reproduce every table and figure in the preprint
 # =============================================================================
 # Usage:
 #   1. Place the 2 required data files in input/ (see input/README.md).
 #   2. From the repo root: Rscript run_all.R
 #   3. Every output lands under output/ -- see FIGURE_TABLE_SOURCES.md for
-#      which file corresponds to which manuscript table/figure.
+#      which file corresponds to which preprint table/figure.
 #
 # HOW THIS WORKS
 #   Each script in scripts/ was written for its own original location in the
@@ -14,10 +14,10 @@
 #   itself using one of two conventions:
 #     (a) 01, 03, 08            -> reads  ../00-DATA/<file>
 #                                -> writes ../03-OUTPUTS/
-#     (b) 16,17,18,20,23,24,25,27 (August scripts)
+#     (b) 16-29 (all later scripts)
 #                                -> reads  ../00-DATA/<file>
 #                                -> writes ./outputs/<subfolder>/
-#   Rather than edit 11 scripts by hand (two path dialects, easy to typo one),
+#   Rather than edit 13 scripts by hand (two path dialects, easy to typo one),
 #   this file creates 3 symlinks so every script finds exactly the sibling
 #   directory it already expects, pointing at input/ and output/. No script
 #   in scripts/ is modified.
@@ -122,8 +122,8 @@ invisible(link_or_copy(file.path(OUTPUT_DIR, "outputs"),    file.path(SCRIPTS_DI
 cat("Redirection ready: 00-DATA/, 03-OUTPUTS/ -> output/03-OUTPUTS/, scripts/outputs/ -> output/outputs/\n")
 
 # -----------------------------------------------------------------------------
-# 3. Run every script, in dependency order (20 depends on 18's output; all
-#    others are independent). Continue past a failing script; report at end.
+# 3. Run every script, in dependency order (20 depends on 18 and 29 on 17;
+#    all others are independent). Continue past a failing script; report at end.
 # -----------------------------------------------------------------------------
 SCRIPTS_IN_ORDER <- c(
   "01_descriptive_overview.R",
@@ -136,7 +136,9 @@ SCRIPTS_IN_ORDER <- c(
   "23_table1_maternal_uptake_12mo.R",
   "24_csection_monthly_uptake.R",
   "25_documentation_all_babies.R",
-  "27_lbw_monthly_uptake.R"
+  "27_lbw_monthly_uptake.R",
+  "28_eligibility_and_monthly_uptake.R",
+  "29_crude_mortality_ci.R"
 )
 
 cat("\n=============================================================\n")
